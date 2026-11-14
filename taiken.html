@@ -506,6 +506,20 @@
       const pref2t = document.getElementById('pref2-time').value.trim();
       const preferredDatetime = mergePreferredDatetimeForKintone();
       const notes = document.getElementById('notes').value.trim();
+      // 流入元（本体サイトのGTMが .rakutama-soroban.com に残す Cookie rk_src）を備考の末尾に書き添える。
+      // 書式はエリアLPの form.php と同じ【流入元(自動計測)】（広告総点検の集計がそのまま使える）
+      const rkSrc = (function () {
+        try {
+          const m = document.cookie.match(/(?:^|; )rk_src=([^;]*)/);
+          if (m) return decodeURIComponent(m[1]);
+          const q = new URLSearchParams(location.search);
+          const g = q.get('gclid') || q.get('wbraid') || q.get('gbraid') || '';
+          if (g) return 'ad=yes gclid=' + g.slice(0, 60);
+          const r = document.referrer ? new URL(document.referrer).hostname : '';
+          return (r ? 'ref=' + r : 'direct') + ' (cookieなし)';
+        } catch (_) { return '取得なし'; }
+      })();
+      const notesWithSrc = (notes ? notes + '\n\n' : '') + '【流入元(自動計測)】' + rkSrc;
 
       // Validation
       const errors = [];
@@ -553,7 +567,7 @@
             '級・段': levelIfAny,
             教室名: classroom,
             希望日時: preferredDatetime,
-            備考: notes,
+            備考: notesWithSrc,
           }),
         });
 
