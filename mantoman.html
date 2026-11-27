@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" href="https://rakutama-tokyo.com/Pictures/favicon.png" type="image/png" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>マンツーマンコース申し込み | 楽珠そろばん教室</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#22C55E',
+            accent: '#4A96AE',
+          },
+          fontFamily: {
+            sans: ['Noto Sans JP', 'sans-serif'],
+            display: ['Zen Kaku Gothic New', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body { font-family: 'Noto Sans JP', sans-serif; background-color: #F7FBFA; }
+    .font-display { font-family: 'Zen Kaku Gothic New', sans-serif; }
+  </style>
+</head>
+<body class="min-h-screen bg-[#F7FBFA]">
+
+  <!-- Sticky Header -->
+  <header class="sticky top-0 z-50 bg-white shadow-sm">
+    <div class="max-w-2xl mx-auto px-4 py-3 flex items-center justify-between">
+      <a href="https://rakutama-tokyo.com/">
+        <img src="https://rakutama-tokyo.com/Pictures/title.png" alt="楽珠そろばん教室" class="h-10 object-contain" />
+      </a>
+      <span class="hidden md:block text-sm font-medium text-gray-600">楽珠そろばん教室 各種申込フォーム</span>
+    </div>
+  </header>
+
+  <main class="max-w-2xl mx-auto px-4 py-8">
+
+    <!-- Back link -->
+    <a href="index.html" class="inline-flex items-center gap-1 text-sm text-gray-500 hover:text-gray-700 mb-6 transition">
+      <i class="fa-solid fa-arrow-left text-xs"></i>
+      トップに戻る
+    </a>
+
+    <!-- Form Card -->
+    <div id="form-card" class="bg-white rounded-2xl shadow-md p-6 md:p-8">
+      <div class="mb-4">
+        <h1 class="text-xl font-black text-gray-800 font-display mb-2">マンツーマン（個別指導）コース申し込み</h1>
+        <p class="text-sm text-gray-500">15時～、20時～などの授業時間外も随時受付可能です。ご検討中の方は、一度お気軽にご相談ください。</p>
+      </div>
+
+      <div class="mb-6 bg-amber-50 border border-amber-200 rounded-xl px-4 py-3">
+        <ol class="list-decimal pl-5 space-y-1 text-xs text-amber-800">
+          <li>マンツーマンコースはオンライン受講のみです。</li>
+          <li>講師の空きがあれば、土日や午前中など通常授業以外の時間帯の受講が可能です。</li>
+          <li>1コマの授業時間は、通常授業と同じく50分です。</li>
+          <li>マンツーマンコースのみの方は、週1回以上の受講となります。受講日時は毎週同じ曜日・時間で固定となり、年間スケジュール通りの日程となります。</li>
+          <li>グループでの通常授業を受講中の方は、単発での受講が可能です。</li>
+          <li>授業料は1回3,300円（税込）です。週1回受講の場合は、その月の授業回数分のお月謝となります。</li>
+          <li>ごきょうだいで同時受講の場合は、2人目が半額となります。</li>
+          <li>お休みする場合は、事前に公式LINEもしくは担当講師へご連絡ください。当日のキャンセルは授業料が発生いたしますので、ご了承ください。</li>
+          <li>振替授業は基本的には行っておりません。ただし、講師の空き状況によっては対応できる場合もございます。</li>
+        </ol>
+      </div>
+
+      <!-- Error Box -->
+      <div id="error-box" class="hidden mb-4 bg-red-50 border border-red-300 text-red-700 rounded-xl px-4 py-3 text-sm"></div>
+
+      <!-- Student Lookup -->
+      <div class="mb-6 p-4 bg-gray-50 rounded-xl border border-gray-200">
+        <label class="block text-sm font-medium text-gray-700 mb-2">生徒番号</label>
+        <div class="flex gap-2">
+          <input type="text" id="student-number" placeholder="例：0000"
+            class="min-w-0 flex-1 border border-gray-300 rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-green-300 focus:border-green-400" />
+          <button type="button" id="lookup-btn"
+            class="flex-shrink-0 border-2 border-green-500 text-green-600 font-bold text-sm px-4 py-2 rounded-lg hover:bg-green-50 transition font-display flex items-center gap-2">
+            <span id="lookup-text">検索</span>
+            <i id="lookup-spinner" class="fa-solid fa-spinner fa-spin hidden text-xs"></i>
+          </button>
+        </div>
+        <div id="lookup-error" class="hidden mt-2 text-xs text-red-600"></div>
+
+        <!-- Student Info Card -->
+        <div id="student-info" class="hidden mt-3 bg-white border border-green-200 rounded-lg p-3">
+          <div class="flex items-center gap-2 mb-2">
+            <i class="fa-solid fa-circle-check text-green-500 text-sm"></i>
+            <span class="text-xs font-bold text-green-600">生徒情報が見つかりました</span>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div class="bg-gray-50 rounded-lg p-2">
+              <div class="text-xs text-gray-400 mb-0.5">教室名</div>
+              <div id="info-classroom" class="text-sm font-medium text-gray-800"></div>
+            </div>
+            <div class="bg-gray-50 rounded-lg p-2">
+              <div class="text-xs text-gray-400 mb-0.5">受講中クラス</div>
+              <div id="info-jugyo" class="text-sm font-medium text-gray-800"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <form id="mantoman-form" novalidate>
+
+        <div class="mb-8">
+          <div class="mb-4">
+            <span class="text-xs font-black border-2 border-[#4A96AE] text-[#4A96AE] rounded-full px-4 py-1 font-display">お申し込み内容</span>
+          </div>
+
+          <fieldset class="mb-4">
+            <legend class="block text-sm font-medium text-gray-700 mb-2">受講の方法 <span class="text-red-500">*</span></legend>
+            <div class="flex flex-col gap-2">
+              <label class="flex items-center gap-2 cursor-pointer">
+                <input type="radio" name="method" value="グループ授業からの変更を希望" class="accent-green-500 w-4 h-4" />
+                <span class="text-sm text-gray-700">グループ授業からの変更を希望</span>
+              </label>
+              <label class="flex items-center gap-2 cursor-pointer">
+                <input type="radio" name="method" value="グループ授業との併用を希望" class="accent-green-500 w-4 h-4" />
+                <span class="text-sm text-gray-700">グループ授業との併用を希望</span>
+              </label>
+              <label class="flex items-center gap-2 cursor-pointer">
+                <input type="radio" name="method" value="単発" class="accent-green-500 w-4 h-4" />
+                <span class="text-sm text-gray-700">単発</span>
+              </label>
+              <label class="flex items-center gap-2 cursor-pointer">
+                <input type="radio" name="method" value="単発がよければ定期希望" class="accent-green-500 w-4 h-4" />
+                <span class="text-sm text-gray-700">単発がよければ定期希望</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="mb-4">
+            <label for="current-text" class="block text-sm font-medium text-gray-700 mb-1">現在のテキスト <span class="text-red-500">*</span></label>
+            <input type="text" id="current-text" placeholder="例：珠算9級・暗算8級" class="w-full border border-gray-300 rounded-lg px-3 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-green-300 focus:border-green-400" />
+          </div>
+
+          <div class="mb-4">
+            <label for="desired-times" class="block text-sm font-medium text-gray-700 mb-1">希望日時（希望の曜日・時間を複数ご入力ください） <span class="text-red-500">*</span></label>
+            <textarea id="desired-times" rows="3" placeholder="例：火曜15時、土曜10時" class="w-full border border-gray-300 rounded-lg px-3 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-green-300 focus:border-green-400 resize-y"></textarea>
+            <p class="mt-1 text-xs text-gray-500">ご希望に添えない可能性がございます。</p>
+          </div>
+
+          <div class="mb-4">
+            <label for="start-date" class="block text-sm font-medium text-gray-700 mb-1">マンツーマンコース開始希望日 <span class="text-red-500">*</span></label>
+            <input type="date" id="start-date" class="w-full border border-gray-300 rounded-lg px-3 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-green-300 focus:border-green-400" />
+          </div>
+
+          <fieldset class="mb-4">
+            <legend class="block text-sm font-medium text-gray-700 mb-2">希望講師 <span class="text-gray-400 text-xs font-normal">どの講師でも大丈夫な場合は選択なしで大丈夫です</span></legend>
+            <div class="grid grid-cols-3 gap-2 mb-2">
+              <label class="flex items-center gap-2 cursor-pointer">
+                <input type="checkbox" name="teacher" value="田中" class="accent-green-500 w-4 h-4" />
+                <span class="text-sm text-gray-700">田中</span>
+              </label>
+              <label class="flex items-center gap-2 cursor-pointer">
+                <input type="checkbox" name="teacher" value="浦田" class="accent-green-500 w-4 h-4" />
+                <span class="text-sm text-gray-700">浦田</span>
+              </label>
+              <label class="flex items-center gap-2 cursor-pointer">
+                <input type="checkbox" name="teacher" value="中條" class="accent-green-500 w-4 h-4" />
+                <span class="text-sm text-gray-700">中條</span>
+              </label>
+              <label class="flex items-center gap-2 cursor-pointer">
+                <input type="checkbox" name="teacher" value="江原" class="accent-green-500 w-4 h-4" />
+                <span class="text-sm text-gray-700">江原</span>
+              </label>
+              <label class="flex items-center gap-2 cursor-pointer">
+                <input type="checkbox" name="teacher" value="肥田" class="accent-green-500 w-4 h-4" />
+                <span class="text-sm text-gray-700">肥田</span>
+              </label>
+              <label class="flex items-center gap-2 cursor-pointer">
+                <input type="checkbox" name="teacher" value="飯田" class="accent-green-500 w-4 h-4" />
+                <span class="text-sm text-gray-700">飯田</span>
+              </label>
+              <label class="flex items-center gap-2 cursor-pointer">
+                <input type="checkbox" name="teacher" value="内藤" class="accent-green-500 w-4 h-4" />
+                <span class="text-sm text-gray-700">内藤</span>
+              </label>
+              <label class="flex items-center gap-2 cursor-pointer">
+                <input type="checkbox" name="teacher" value="牛野" class="accent-green-500 w-4 h-4" />
+                <span class="text-sm text-gray-700">牛野</span>
+              </label>
+              <label class="flex items-center gap-2 cursor-pointer">
+                <input type="checkbox" name="teacher" value="稲垣" class="accent-green-500 w-4 h-4" />
+                <span class="text-sm text-gray-700">稲垣</span>
+              </label>
+              <label class="flex items-center gap-2 cursor-pointer">
+                <input type="checkbox" name="teacher" value="荒木" class="accent-green-500 w-4 h-4" />
+                <span class="text-sm text-gray-700">荒木</span>
+              </label>
+              <label class="flex items-center gap-2 cursor-pointer">
+                <input type="checkbox" name="teacher" value="平野" class="accent-green-500 w-4 h-4" />
+                <span class="text-sm text-gray-700">平野</span>
+              </label>
+            </div>
+            <input type="text" id="teacher-other" aria-label="その他の希望講師" placeholder="その他（講師名をご入力ください）" class="w-full border border-gray-300 rounded-lg px-3 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-green-300 focus:border-green-400" />
+          </fieldset>
+
+          <div class="mb-4">
+            <label for="wish" class="block text-sm font-medium text-gray-700 mb-1">マンツーマン受講にて何を希望されているかを教えてください <span class="text-red-500">*</span></label>
+            <textarea id="wish" rows="4" class="w-full border border-gray-300 rounded-lg px-3 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-green-300 focus:border-green-400 resize-y"></textarea>
+          </div>
+
+        </div>
+
+        <!-- Submit Button -->
+        <button type="submit" id="submit-btn" disabled
+          class="w-full bg-green-500 hover:bg-green-600 disabled:bg-gray-300 disabled:cursor-not-allowed text-white font-black text-base py-3 rounded-full shadow-md transition font-display flex items-center justify-center gap-2">
+          <span id="submit-text">送信する</span>
+          <i id="submit-spinner" class="fa-solid fa-spinner fa-spin hidden"></i>
+        </button>
+        <p id="submit-hint" class="text-xs text-center mt-2 text-amber-600 font-medium"><i class="fa-solid fa-triangle-exclamation mr-1"></i>上の生徒番号欄で「検索」を押してから送信してください</p>
+
+      </form>
+    </div>
+
+    <!-- Success Screen -->
+    <div id="success-screen" class="hidden bg-white rounded-2xl shadow-md p-8 text-center">
+      <div class="w-16 h-16 rounded-full bg-green-100 flex items-center justify-center mx-auto mb-4">
+        <i class="fa-solid fa-check text-green-500 text-2xl"></i>
+      </div>
+      <h2 class="text-xl font-black text-gray-800 font-display mb-3">送信が完了しました</h2>
+      <p class="text-sm text-gray-500 mb-6">マンツーマンコースのお申し込みを受け付けました。講師の空き状況を確認の上、担当者よりご連絡いたします。</p>
+      <a href="index.html"
+        class="inline-block bg-green-500 hover:bg-green-600 text-white font-black text-sm py-2.5 px-8 rounded-full shadow-md transition font-display">
+        トップに戻る
+      </a>
+    </div>
+
+  </main>
+
+  <footer class="text-center py-8 text-xs text-gray-400">
+    <p>&copy; 姫路楽珠そろばん教室 All Rights Reserved.</p>
+  </footer>
+
+  <script>
+    const API_BASE = 'https://rakutama-kintone.k-ariyama.workers.dev';
+
+    const dateInput = document.getElementById('start-date');
+    dateInput.min = new Intl.DateTimeFormat('en-CA').format(new Date());
+
+    let studentData = null;
+
+    // Lookup
+    document.getElementById('lookup-btn').addEventListener('click', async () => {
+      const studentNumber = document.getElementById('student-number').value.trim();
+      const lookupError = document.getElementById('lookup-error');
+      const studentInfo = document.getElementById('student-info');
+      const lookupBtn = document.getElementById('lookup-btn');
+      const lookupText = document.getElementById('lookup-text');
+      const lookupSpinner = document.getElementById('lookup-spinner');
+
+      lookupError.classList.add('hidden');
+      studentInfo.classList.add('hidden');
+      studentData = null;
+      document.getElementById('submit-btn').disabled = true;
+      document.getElementById('submit-hint').classList.remove('hidden');
+
+      if (!studentNumber) {
+        lookupError.textContent = '生徒番号を入力してください';
+        lookupError.classList.remove('hidden');
+        return;
+      }
+
+      lookupBtn.disabled = true;
+      lookupText.textContent = '検索中...';
+      lookupSpinner.classList.remove('hidden');
+
+      try {
+        const response = await fetch(`${API_BASE}/api/lookup`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ studentNumber }),
+        });
+
+        if (!response.ok) {
+          if (response.status === 404) {
+            throw new Error('生徒番号が見つかりませんでした。番号をご確認ください。');
+          }
+          throw new Error(`エラーが発生しました（${response.status}）`);
+        }
+
+        const data = await response.json();
+        studentData = data;
+        const s = data.student;
+
+        const lookupClassrooms = [...new Set((s.records || []).map(r => r.classroom).filter(Boolean))];
+        const lookupJugyo = (s.records || []).flatMap(r => r.jugyoIds || []);
+        document.getElementById('info-classroom').textContent = lookupClassrooms.join('・') || '―';
+        document.getElementById('info-jugyo').textContent = lookupJugyo.length > 0 ? lookupJugyo.join('、') : '―';
+        studentInfo.classList.remove('hidden');
+        document.getElementById('submit-btn').disabled = false;
+        document.getElementById('submit-hint').classList.add('hidden');
+
+      } catch (err) {
+        lookupError.textContent = err instanceof TypeError ? '通信エラーが発生しました。時間をおいて再度お試しください。' : (err.message || '検索中にエラーが発生しました。');
+        lookupError.classList.remove('hidden');
+      } finally {
+        lookupBtn.disabled = false;
+        lookupText.textContent = '検索';
+        lookupSpinner.classList.add('hidden');
+      }
+    });
+
+    document.getElementById('student-number').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        document.getElementById('lookup-btn').click();
+      }
+    });
+
+    // Form submission
+    document.getElementById('mantoman-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const errorBox = document.getElementById('error-box');
+      errorBox.classList.add('hidden');
+      errorBox.textContent = '';
+
+      const val = (id) => document.getElementById(id).value.trim();
+      const method = document.querySelector('input[name="method"]:checked')?.value || '';
+      const teachers = [...document.querySelectorAll('input[name="teacher"]:checked')].map(el => el.value);
+      if (val('teacher-other')) teachers.push(val('teacher-other'));
+
+      const errors = [];
+      if (!studentData) errors.push('生徒番号を検索してください');
+      if (!method) errors.push('受講の方法を選択してください');
+      if (!val('current-text')) errors.push('現在のテキストを入力してください');
+      if (!val('desired-times')) errors.push('希望日時を入力してください');
+      if (!val('start-date')) errors.push('開始希望日を選択してください');
+      else if (val('start-date') < dateInput.min) errors.push('開始希望日は本日以降を選択してください');
+      if (!val('wish')) errors.push('マンツーマン受講で希望されていることを入力してください');
+
+      if (errors.length > 0) {
+        errorBox.innerHTML = errors.join('<br />');
+        errorBox.classList.remove('hidden');
+        errorBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+
+      const rec = (studentData.student.records && studentData.student.records[0]) || {};
+      const submitBtn = document.getElementById('submit-btn');
+      const submitText = document.getElementById('submit-text');
+      const submitSpinner = document.getElementById('submit-spinner');
+      submitBtn.disabled = true;
+      submitText.textContent = '送信中...';
+      submitSpinner.classList.remove('hidden');
+
+      try {
+        const response = await fetch(`${API_BASE}/api/mantoman`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            生徒番号: rec.studentNumber || val('student-number'),
+            教室名: rec.classroom,
+            受講の方法: method,
+            現在のテキスト: val('current-text'),
+            希望日時: val('desired-times'),
+            開始希望日: val('start-date'),
+            希望講師: teachers.join('、'),
+            希望内容: val('wish'),
+          }),
+        });
+
+        if (!response.ok) {
+          const data = await response.json().catch(() => ({}));
+          throw new Error(data.error || data.message || `送信に失敗しました（${response.status}）`);
+        }
+
+        document.getElementById('form-card').classList.add('hidden');
+        document.getElementById('success-screen').classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      } catch (err) {
+        errorBox.textContent = err.message || '送信中にエラーが発生しました。しばらく経ってから再度お試しください。';
+        errorBox.classList.remove('hidden');
+        errorBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        submitBtn.disabled = false;
+        submitText.textContent = '送信する';
+        submitSpinner.classList.add('hidden');
+      }
+    });
+  </script>
+</body>
+</html>
