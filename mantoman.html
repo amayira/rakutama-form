@@ -155,51 +155,8 @@
 
           <fieldset class="mb-4">
             <legend class="block text-sm font-medium text-gray-700 mb-2">希望講師 <span class="text-gray-400 text-xs font-normal">どの講師でも大丈夫な場合は選択なしで大丈夫です</span></legend>
-            <div class="grid grid-cols-3 gap-2 mb-2">
-              <label class="flex items-center gap-2 cursor-pointer">
-                <input type="checkbox" name="teacher" value="田中" class="accent-green-500 w-4 h-4" />
-                <span class="text-sm text-gray-700">田中</span>
-              </label>
-              <label class="flex items-center gap-2 cursor-pointer">
-                <input type="checkbox" name="teacher" value="浦田" class="accent-green-500 w-4 h-4" />
-                <span class="text-sm text-gray-700">浦田</span>
-              </label>
-              <label class="flex items-center gap-2 cursor-pointer">
-                <input type="checkbox" name="teacher" value="中條" class="accent-green-500 w-4 h-4" />
-                <span class="text-sm text-gray-700">中條</span>
-              </label>
-              <label class="flex items-center gap-2 cursor-pointer">
-                <input type="checkbox" name="teacher" value="江原" class="accent-green-500 w-4 h-4" />
-                <span class="text-sm text-gray-700">江原</span>
-              </label>
-              <label class="flex items-center gap-2 cursor-pointer">
-                <input type="checkbox" name="teacher" value="肥田" class="accent-green-500 w-4 h-4" />
-                <span class="text-sm text-gray-700">肥田</span>
-              </label>
-              <label class="flex items-center gap-2 cursor-pointer">
-                <input type="checkbox" name="teacher" value="飯田" class="accent-green-500 w-4 h-4" />
-                <span class="text-sm text-gray-700">飯田</span>
-              </label>
-              <label class="flex items-center gap-2 cursor-pointer">
-                <input type="checkbox" name="teacher" value="内藤" class="accent-green-500 w-4 h-4" />
-                <span class="text-sm text-gray-700">内藤</span>
-              </label>
-              <label class="flex items-center gap-2 cursor-pointer">
-                <input type="checkbox" name="teacher" value="牛野" class="accent-green-500 w-4 h-4" />
-                <span class="text-sm text-gray-700">牛野</span>
-              </label>
-              <label class="flex items-center gap-2 cursor-pointer">
-                <input type="checkbox" name="teacher" value="稲垣" class="accent-green-500 w-4 h-4" />
-                <span class="text-sm text-gray-700">稲垣</span>
-              </label>
-              <label class="flex items-center gap-2 cursor-pointer">
-                <input type="checkbox" name="teacher" value="荒木" class="accent-green-500 w-4 h-4" />
-                <span class="text-sm text-gray-700">荒木</span>
-              </label>
-              <label class="flex items-center gap-2 cursor-pointer">
-                <input type="checkbox" name="teacher" value="平野" class="accent-green-500 w-4 h-4" />
-                <span class="text-sm text-gray-700">平野</span>
-              </label>
+            <div id="teacher-list" class="grid grid-cols-3 gap-2 mb-2">
+              <p class="col-span-3 text-xs text-gray-400">講師一覧を読み込んでいます…</p>
             </div>
             <input type="text" id="teacher-other" aria-label="その他の希望講師" placeholder="その他（講師名をご入力ください）" class="w-full border border-gray-300 rounded-lg px-3 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-green-300 focus:border-green-400" />
           </fieldset>
@@ -246,6 +203,36 @@
 
     const dateInput = document.getElementById('start-date');
     dateInput.min = new Intl.DateTimeFormat('en-CA').format(new Date());
+
+    // 希望講師はオンライン講師マスタ(kintone)から読み込む
+    async function loadTeachers() {
+      const list = document.getElementById('teacher-list');
+      try {
+        const res = await fetch(`${API_BASE}/api/online-teachers`);
+        const data = await res.json();
+        if (!res.ok || !data.success || !data.teachers.length) throw new Error('no teachers');
+        list.replaceChildren(...data.teachers.map((name) => {
+          const label = document.createElement('label');
+          label.className = 'flex items-center gap-2 cursor-pointer';
+          const box = document.createElement('input');
+          box.type = 'checkbox';
+          box.name = 'teacher';
+          box.value = name;
+          box.className = 'accent-green-500 w-4 h-4';
+          const text = document.createElement('span');
+          text.className = 'text-sm text-gray-700';
+          text.textContent = name;
+          label.append(box, text);
+          return label;
+        }));
+      } catch {
+        const p = document.createElement('p');
+        p.className = 'col-span-3 text-xs text-amber-700';
+        p.textContent = '講師一覧を読み込めませんでした。ご希望がある場合は下の欄に講師名をご入力ください。';
+        list.replaceChildren(p);
+      }
+    }
+    loadTeachers();
 
     let studentData = null;
 
