@@ -52,6 +52,7 @@ async function loadHqClassrooms(selectId, opts) {
       c.name
       && (!onlyOrg || c.org === onlyOrg)
       && (!activeSet || activeSet.has(c.name))
+      && (!activeOnly || !c.freeSchedule)
     );
     items.forEach((c) => {
       window.classroomOrgMap[c.name] = c.org || '本部';
@@ -65,6 +66,8 @@ async function loadHqClassrooms(selectId, opts) {
       opt.textContent = c.name;
       opt.dataset.org = c.org || '本部';
       if (c.openDate) opt.dataset.open = c.openDate;
+      // 開講クラス未登録の教室（体験フォームは希望日時を自由記入にする）
+      if (c.freeSchedule) opt.dataset.freeSchedule = '1';
       return opt;
     };
 

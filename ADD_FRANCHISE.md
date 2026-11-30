@@ -164,3 +164,7 @@ git push origin main
 もし新しいサブドメイン（例: `lp.rakutama-soroban.com`）で公開したい場合のみ、
 別リポジトリ `amayira/rakutama-lp-Tokyo` の `form/worker.js` の `ALLOWED_ORIGINS` に
 そのオリジンを追加し、`wrangler deploy` が必要になる。
+
+## 体験申込をオーナーにメールで届ける（kintoneを使わない加盟店など）
+
+kintone教室マスタ（App5）の対象教室で「通知先メール」欄を入力する（複数はカンマ区切り）。開校日の入力も必要。開講クラスが未登録でも本部の体験フォームに表示され、希望日時は自由記入になる。入力前にオーナーへ、通知が届くことと1営業日以内に日時確定の連絡をすることを伝える。設定後は実際に届くか確認する。
