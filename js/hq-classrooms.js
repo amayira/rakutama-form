@@ -11,6 +11,7 @@
 //
 //   loadHqClassrooms(selectId, opts)
 //     opts.onlyOrg    … 指定した組織コードの教室だけに絞る（例：入会は本部のみ）。
+//     opts.includeNotify … onlyOrg の指定があっても、通知先メールがある教室は組織を問わず出す。
 //     opts.activeOnly … 授業マスタに「開講中」クラスがある教室だけに絞る（入会用。
 //                       クラス未登録の行き止まり教室を隠す）。取得失敗時は絞らない。
 // ─────────────────────────────────────────────────────────────────────────────
@@ -30,6 +31,7 @@ window.classroomOpenDates = window.classroomOpenDates || {};
 async function loadHqClassrooms(selectId, opts) {
   const onlyOrg = opts && opts.onlyOrg;
   const activeOnly = opts && opts.activeOnly;
+  const includeNotify = opts && opts.includeNotify;
   const sel = document.getElementById(selectId);
   if (!sel) return;
   try {
@@ -50,7 +52,7 @@ async function loadHqClassrooms(selectId, opts) {
     // /api/all-classrooms は閉校を除外済み。onlyOrg・activeOnly でさらに絞る。
     const items = data.classrooms.filter((c) =>
       c.name
-      && (!onlyOrg || c.org === onlyOrg)
+      && (!onlyOrg || c.org === onlyOrg || (includeNotify && c.ownerNotify))
       && (!activeSet || activeSet.has(c.name))
       && (!activeOnly || !c.freeSchedule)
     );

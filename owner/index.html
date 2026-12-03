@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="referrer" content="no-referrer" />
+  <link rel="icon" href="https://rakutama-tokyo.com/Pictures/favicon.png" type="image/png" />
+  <title>加盟店向け 生徒管理 | 楽珠そろばん教室</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: "Hiragino Sans", "Noto Sans JP", Meiryo, sans-serif; background: #F7FBFA; color: #1f2937; line-height: 1.6; }
+    header { background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,.08); padding: 10px 16px; }
+    header div { max-width: 760px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    header img { height: 36px; max-width: calc(100% - 120px); object-fit: contain; object-position: left; }
+    header button { white-space: nowrap; flex-shrink: 0; }
+    main { max-width: 760px; margin: 0 auto; padding: 24px 16px 48px; }
+    h1 { font-size: 20px; margin: 0 0 4px; }
+    h2 { font-size: 16px; margin: 0 0 12px; }
+    .card { background: #fff; border-radius: 14px; box-shadow: 0 1px 6px rgba(0,0,0,.07); padding: 20px; margin-top: 16px; }
+    .note { font-size: 13px; color: #6b7280; margin: 0; }
+    label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+    input { width: 100%; font-size: 16px; padding: 10px 12px; border: 1px solid #d1d5db; border-radius: 8px; background: #fff; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 520px) { .grid { grid-template-columns: 1fr; } }
+    button { font: inherit; font-weight: 700; border-radius: 8px; border: 1px solid transparent; padding: 10px 18px; cursor: pointer; }
+    button:disabled { opacity: .5; cursor: default; }
+    .primary { background: #15803d; color: #fff; }
+    .sub { background: #fff; border-color: #d1d5db; color: #374151; }
+    .small { font-size: 13px; padding: 6px 12px; }
+    .actions { display: flex; gap: 8px; margin-top: 16px; flex-wrap: wrap; }
+    .message { border-radius: 10px; padding: 10px 14px; font-size: 14px; margin-top: 16px; }
+    .message.error { background: #fef2f2; border: 1px solid #fca5a5; color: #b91c1c; }
+    .message.success { background: #f0fdf4; border: 1px solid #86efac; color: #166534; }
+    ul { list-style: none; margin: 0; padding: 0; }
+    li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0; border-top: 1px solid #e5e7eb; }
+    li .name { font-weight: 700; overflow-wrap: anywhere; }
+    li .meta { font-size: 13px; color: #6b7280; }
+    li.left .name { color: #6b7280; }
+    .badge { display: inline-block; font-size: 11px; font-weight: 700; border-radius: 99px; padding: 0 8px; margin-left: 6px; background: #e5e7eb; color: #4b5563; }
+    .tools { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 8px; flex-wrap: wrap; }
+    .check { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 400; margin: 0; }
+    .check input { width: auto; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <img src="https://rakutama-tokyo.com/Pictures/title.png" alt="楽珠そろばん教室" />
+      <button type="button" id="logout" class="sub small" hidden>ログアウト</button>
+    </div>
+  </header>
+
+  <main>
+    <h1 id="title">加盟店向け 生徒管理</h1>
+    <p class="note">このページには生徒さんの個人情報が表示されます。登録コードは教室の担当者以外に共有しないでください。</p>
+    <div id="message" class="message" role="status" aria-live="polite" hidden></div>
+
+    <!-- ログイン -->
+    <form id="login" class="card" autocomplete="off">
+      <label for="code">登録コード</label>
+      <input type="password" id="code" required autocomplete="off" autocapitalize="off" spellcheck="false" />
+      <div class="actions"><button type="submit" class="primary">ログイン</button></div>
+    </form>
+
+    <div id="app" hidden>
+      <!-- 追加・修正 -->
+      <form id="editor" class="card" autocomplete="off">
+        <h2 id="editor-title">生徒を追加する</h2>
+        <div class="grid">
+          <div><label for="familyName">氏（必須）</label><input id="familyName" required maxlength="40" /></div>
+          <div><label for="givenName">名（必須）</label><input id="givenName" required maxlength="40" /></div>
+          <div><label for="kana">フリガナ</label><input id="kana" maxlength="40" /></div>
+          <div><label for="joinDate">入会日（必須）</label><input type="date" id="joinDate" required /></div>
+          <div id="leave-field" hidden>
+            <label for="leaveDate">退会日</label><input type="date" id="leaveDate" />
+            <p class="note">在籍に戻す場合は空にして保存してください。</p>
+          </div>
+        </div>
+        <p class="note" id="add-note" style="margin-top:12px">生徒番号は登録すると自動で発行されます。お名前を登録することは、保護者の方にお伝えください。</p>
+        <div class="actions">
+          <button type="submit" class="primary" id="save">登録する</button>
+          <button type="button" class="sub" id="cancel" hidden>やめる</button>
+        </div>
+      </form>
+
+      <!-- 一覧 -->
+      <section class="card">
+        <div class="tools">
+          <h2 style="margin:0">生徒一覧 <span class="note" id="count"></span></h2>
+          <label class="check"><input type="checkbox" id="show-left" />退会した生徒も表示する</label>
+        </div>
+        <ul id="list"></ul>
+        <p class="note" id="empty" hidden>表示する生徒はいません。</p>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    const API_BASE = 'https://rakutama-kintone.k-ariyama.workers.dev';
+    const STORAGE_KEY = 'rakutama-owner-code';
+    const $ = (id) => document.getElementById(id);
+    let code = '';
+    let students = [];
+    let editing = null; // 修正中の生徒番号（null は新規追加）
+
+    const store = {
+      get() { try { return sessionStorage.getItem(STORAGE_KEY) || ''; } catch { return ''; } },
+      set(v) { try { v ? sessionStorage.setItem(STORAGE_KEY, v) : sessionStorage.removeItem(STORAGE_KEY); } catch {} },
+    };
+
+    function today() {
+      return new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Tokyo' });
+    }
+
+    function showMessage(text, type) {
+      const box = $('message');
+      box.hidden = !text;
+      box.textContent = text || '';
+      box.className = 'message ' + (type || '');
+      if (text) box.scrollIntoView({ block: 'nearest' });
+    }
+
+    async function api(path, body) {
+      // 登録コードは半角英数字だけ。それ以外はヘッダーに入れられないので送らない
+      if (!/^[A-Za-z0-9_-]+$/.test(code)) throw Object.assign(new Error('登録コードが正しくありません'), { status: 401 });
+      let res;
+      try {
+        res = await fetch(API_BASE + path, {
+          method: body ? 'POST' : 'GET',
+          headers: { 'Authorization': 'Bearer ' + code, ...(body ? { 'Content-Type': 'application/json' } : {}) },
+          ...(body ? { body: JSON.stringify(body) } : {}),
+          cache: 'no-store',
+        });
+      } catch {
+        throw new Error('通信に失敗しました。通信環境を確認して、もう一度お試しください。');
+      }
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.success) {
+        throw Object.assign(new Error(data.error || '処理に失敗しました'), { status: res.status });
+      }
+      return data;
+    }
+
+    function handleError(err) {
+      if (err.status === 401) logout();
+      showMessage(err.message, 'error');
+    }
+
+    async function load() {
+      const data = await api('/api/owner/students');
+      students = data.students;
+      $('title').textContent = data.classroom + ' 生徒管理';
+      $('login').hidden = true;
+      $('app').hidden = false;
+      $('logout').hidden = false;
+      render();
+    }
+
+    function render() {
+      const showLeft = $('show-left').checked;
+      const now = today();
+      const hasLeft = (s) => s.leaveDate && s.leaveDate < now;
+      const list = $('list');
+      list.textContent = '';
+      const visible = students.filter((s) => showLeft || !hasLeft(s));
+      for (const s of visible) {
+        const li = document.createElement('li');
+        if (hasLeft(s)) li.className = 'left';
+        const info = document.createElement('div');
+        const name = document.createElement('div');
+        name.className = 'name';
+        name.textContent = s.familyName + ' ' + s.givenName;
+        if (s.leaveDate) {
+          const badge = document.createElement('span');
+          badge.className = 'badge';
+          badge.textContent = hasLeft(s) ? '退会' : '退会予定';
+          name.appendChild(badge);
+        }
+        const meta = document.createElement('div');
+        meta.className = 'meta';
+        meta.textContent = ['生徒番号 ' + s.studentNumber, s.joinDate && '入会日 ' + s.joinDate, s.leaveDate && '退会日 ' + s.leaveDate]
+          .filter(Boolean).join('　');
+        info.append(name, meta);
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'sub small';
+        button.textContent = '修正・退会';
+        button.style.flexShrink = '0';
+        button.addEventListener('click', () => startEdit(s));
+        li.append(info, button);
+        list.appendChild(li);
+      }
+      $('empty').hidden = visible.length > 0;
+      $('count').textContent = '在籍 ' + students.filter((s) => !hasLeft(s)).length + '名';
+    }
+
+    function resetEditor() {
+      editing = null;
+      $('editor').reset();
+      $('joinDate').value = today();
+      $('editor-title').textContent = '生徒を追加する';
+      $('save').textContent = '登録する';
+      $('cancel').hidden = true;
+      $('leave-field').hidden = true;
+      $('add-note').hidden = false;
+    }
+
+    function startEdit(s) {
+      editing = s.studentNumber;
+      for (const key of ['familyName', 'givenName', 'kana', 'joinDate', 'leaveDate']) $(key).value = s[key];
+      $('editor-title').textContent = '生徒番号 ' + s.studentNumber + ' を修正する';
+      $('save').textContent = '保存する';
+      $('cancel').hidden = false;
+      $('leave-field').hidden = false;
+      $('add-note').hidden = true;
+      showMessage('');
+      $('editor').scrollIntoView({ block: 'start' });
+    }
+
+    function logout() {
+      code = '';
+      students = [];
+      store.set('');
+      $('list').textContent = '';
+      $('code').value = '';
+      $('title').textContent = '加盟店向け 生徒管理';
+      $('login').hidden = false;
+      $('app').hidden = true;
+      $('logout').hidden = true;
+      resetEditor();
+    }
+
+    // 二重送信を防ぎながら処理する
+    async function withBusy(form, task) {
+      const button = form.querySelector('button[type="submit"]');
+      if (button.disabled) return;
+      button.disabled = true;
+      showMessage('');
+      try { await task(); } catch (err) { handleError(err); } finally { button.disabled = false; }
+    }
+
+    $('login').addEventListener('submit', (e) => {
+      e.preventDefault();
+      withBusy(e.target, async () => {
+        code = $('code').value.trim();
+        await load();
+        store.set(code);
+        $('code').value = '';
+      });
+    });
+
+    $('editor').addEventListener('submit', (e) => {
+      e.preventDefault();
+      withBusy(e.target, async () => {
+        const body = {};
+        for (const key of ['familyName', 'givenName', 'kana', 'joinDate', 'leaveDate']) body[key] = $(key).value.trim();
+        const target = editing;
+        let done;
+        if (target) {
+          const before = students.find((s) => s.studentNumber === target);
+          if (body.leaveDate && body.leaveDate !== before.leaveDate &&
+              !confirm(body.familyName + ' ' + body.givenName + ' さんの退会日を ' + body.leaveDate + ' にします。よろしいですか？')) return;
+          await api('/api/owner/update', { ...body, studentNumber: target });
+          done = '保存しました。';
+        } else {
+          let data = await api('/api/owner/add', body);
+          if (data.duplicate) {
+            if (!confirm('同じお名前の在籍生徒がすでに登録されています。別の生徒さんとして追加しますか？')) return;
+            data = await api('/api/owner/add', { ...body, allowSameName: true });
+          }
+          done = '登録しました。生徒番号は ' + data.studentNumber + ' です。';
+        }
+        resetEditor();
+        try {
+          await load();
+          showMessage(done, 'success');
+        } catch {
+          // 保存は済んでいる。もう一度登録されないように、そのことを伝える
+          showMessage(done + '一覧を更新できなかったため、ページを読み込み直してください。', 'success');
+        }
+      });
+    });
+
+    $('cancel').addEventListener('click', () => { resetEditor(); showMessage(''); });
+    $('logout').addEventListener('click', () => { logout(); showMessage(''); });
+    $('show-left').addEventListener('change', render);
+
+    resetEditor();
+    code = store.get();
+    if (code) load().catch(handleError);
+  </script>
+</body>
+</html>
