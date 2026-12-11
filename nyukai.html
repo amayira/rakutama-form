@@ -217,10 +217,10 @@
               <option value="">選択してください</option>
               <option value="利用しない">利用しない</option>
               <option value="授業料1回分">授業料1回分</option>
-              <option value="そろばん">そろばん</option>
+              <option value="そろばん">カラーそろばん</option>
             </select>
             <div id="campaign-soroban-color-wrap" class="hidden mt-2">
-              <label class="block text-sm font-medium text-gray-700 mb-1">そろばんの色 <span class="text-red-500">*</span></label>
+              <label class="block text-sm font-medium text-gray-700 mb-1">カラーそろばんの色 <span class="text-red-500">*</span></label>
               <select id="campaign-soroban-color" class="w-full border border-gray-300 rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-green-300 focus:border-green-400 bg-white">
                 <option value="">選択してください</option>
                 <option value="ブルー">ブルー</option>
@@ -666,7 +666,7 @@
       const notesRaw = document.getElementById('notes').value.trim();
       const campSokujitsuRaw = document.getElementById('campaign-sokujitsu').value;
       const campSorobanColor = document.getElementById('campaign-soroban-color').value;
-      const campSokujitsu = campSokujitsuRaw === 'そろばん' && campSorobanColor ? `そろばん（${campSorobanColor}）` : campSokujitsuRaw;
+      const campSokujitsu = campSokujitsuRaw === 'そろばん' && campSorobanColor ? `カラーそろばん（${campSorobanColor}）` : campSokujitsuRaw;
       const campShokai = document.getElementById('campaign-shokai').value;
       const campLine = [
         campSokujitsu && campSokujitsu !== '利用しない' ? `即日：${campSokujitsu}` : '',
@@ -696,7 +696,7 @@
         errors.push('希望クラスを1つ以上選択してください');
       }
       if (gakuhiSelect.selectedIndex <= 0) errors.push('月謝コースを選択してください');
-      if (campSokujitsuRaw === 'そろばん' && !campSorobanColor) errors.push('即日申込みキャンペーンのそろばんの色を選択してください');
+      if (campSokujitsuRaw === 'そろばん' && !campSorobanColor) errors.push('即日申込みキャンペーンのカラーそろばんの色を選択してください');
 
       if (errors.length > 0) {
         errorBox.innerHTML = errors.join('<br />');
