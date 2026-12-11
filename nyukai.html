@@ -217,34 +217,11 @@
               <option value="">選択してください</option>
               <option value="利用しない">利用しない</option>
               <option value="授業料1回分">授業料1回分</option>
-              <option value="そろばん">カラーそろばん</option>
+              <option value="カラーそろばん（ブルー）">カラーそろばん（ブルー）</option>
+              <option value="カラーそろばん（グリーン）">カラーそろばん（グリーン）</option>
+              <option value="カラーそろばん（ピンク）">カラーそろばん（ピンク）</option>
+              <option value="カラーそろばん（グレー）">カラーそろばん（グレー）</option>
             </select>
-            <div id="campaign-soroban-color-wrap" class="hidden mt-2">
-              <label class="block text-sm font-medium text-gray-700 mb-1">カラーそろばんの色 <span class="text-red-500">*</span></label>
-              <input type="hidden" id="campaign-soroban-color" value="" />
-              <div class="border border-gray-200 rounded-xl overflow-hidden">
-                <label class="flex items-center gap-3 px-4 py-3 cursor-pointer hover:bg-green-50 transition border-b border-gray-100">
-                  <input type="radio" name="campaign-color" value="ブルー" class="accent-green-500 w-4 h-4 flex-shrink-0" onchange="document.getElementById('campaign-soroban-color').value=this.value" />
-                  <img src="/images/collete-blue.webp" alt="カラー20桁そろばん（ブルー）" class="w-12 h-12 object-cover rounded-md flex-shrink-0 cursor-zoom-in" onclick="event.preventDefault();openLightbox(this)" />
-                  <span class="text-sm text-gray-700">カラー20桁そろばん（ブルー）</span>
-                </label>
-                <label class="flex items-center gap-3 px-4 py-3 cursor-pointer hover:bg-green-50 transition border-b border-gray-100">
-                  <input type="radio" name="campaign-color" value="グリーン" class="accent-green-500 w-4 h-4 flex-shrink-0" onchange="document.getElementById('campaign-soroban-color').value=this.value" />
-                  <img src="/images/collete-green.webp" alt="カラー20桁そろばん（グリーン）" class="w-12 h-12 object-cover rounded-md flex-shrink-0 cursor-zoom-in" onclick="event.preventDefault();openLightbox(this)" />
-                  <span class="text-sm text-gray-700">カラー20桁そろばん（グリーン）</span>
-                </label>
-                <label class="flex items-center gap-3 px-4 py-3 cursor-pointer hover:bg-green-50 transition border-b border-gray-100">
-                  <input type="radio" name="campaign-color" value="ピンク" class="accent-green-500 w-4 h-4 flex-shrink-0" onchange="document.getElementById('campaign-soroban-color').value=this.value" />
-                  <img src="/images/collete-pink.webp" alt="カラー20桁そろばん（ピンク）" class="w-12 h-12 object-cover rounded-md flex-shrink-0 cursor-zoom-in" onclick="event.preventDefault();openLightbox(this)" />
-                  <span class="text-sm text-gray-700">カラー20桁そろばん（ピンク）</span>
-                </label>
-                <label class="flex items-center gap-3 px-4 py-3 cursor-pointer hover:bg-green-50 transition">
-                  <input type="radio" name="campaign-color" value="グレー" class="accent-green-500 w-4 h-4 flex-shrink-0" onchange="document.getElementById('campaign-soroban-color').value=this.value" />
-                  <img src="/images/collete-gray.webp" alt="カラー20桁そろばん（グレー）" class="w-12 h-12 object-cover rounded-md flex-shrink-0 cursor-zoom-in" onclick="event.preventDefault();openLightbox(this)" />
-                  <span class="text-sm text-gray-700">カラー20桁そろばん（グレー）</span>
-                </label>
-              </div>
-            </div>
           </div>
           <div class="mb-4">
             <label class="block text-sm font-medium text-gray-700 mb-1">紹介キャンペーン <span class="text-gray-400 text-xs font-normal">任意</span></label>
@@ -681,8 +658,7 @@
       const couponCode = document.getElementById('coupon-code').value.trim();
       const notesRaw = document.getElementById('notes').value.trim();
       const campSokujitsuRaw = document.getElementById('campaign-sokujitsu').value;
-      const campSorobanColor = document.getElementById('campaign-soroban-color').value;
-      const campSokujitsu = campSokujitsuRaw === 'そろばん' && campSorobanColor ? `カラーそろばん（${campSorobanColor}）` : campSokujitsuRaw;
+      const campSokujitsu = campSokujitsuRaw;
       const campShokai = document.getElementById('campaign-shokai').value;
       const campLine = [
         campSokujitsu && campSokujitsu !== '利用しない' ? `即日：${campSokujitsu}` : '',
@@ -712,7 +688,6 @@
         errors.push('希望クラスを1つ以上選択してください');
       }
       if (gakuhiSelect.selectedIndex <= 0) errors.push('月謝コースを選択してください');
-      if (campSokujitsuRaw === 'そろばん' && !campSorobanColor) errors.push('即日申込みキャンペーンのカラーそろばんの色を選択してください');
 
       if (errors.length > 0) {
         errorBox.innerHTML = errors.join('<br />');
@@ -786,10 +761,6 @@
         submitText.textContent = '送信する';
         submitSpinner.classList.add('hidden');
       }
-    });
-    document.getElementById('campaign-sokujitsu').addEventListener('change', (e) => {
-      document.getElementById('campaign-soroban-color-wrap').classList.toggle('hidden', e.target.value !== 'そろばん');
-      if (e.target.value !== 'そろばん') { document.getElementById('campaign-soroban-color').value = ''; document.querySelectorAll('input[name="campaign-color"]').forEach(r => r.checked = false); }
     });
   </script>
 </body>
